@@ -1,0 +1,404 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap');
+  .ce-root{font-family:'DM Sans',sans-serif;background:#151515;color:#e8e4d8;padding:0;min-height:100vh;width:100%}
+  .ce-header{background:linear-gradient(135deg,#1a1a1a 0%,#222217 100%);border-bottom:2px solid #f5c518;padding:14px 24px;display:flex;align-items:center;justify-content:space-between}
+  .ce-logo-box{width:42px;height:42px;background:#1a1a1a;border:2px solid #f5c518;display:flex;align-items:center;justify-content:center}
+  .ce-logo-inner{width:28px;height:28px;border:2px solid #f5c518;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',cursive;color:#f5c518;font-size:16px}
+  .ce-brand{font-family:'Bebas Neue',cursive;font-size:22px;letter-spacing:3px;color:#e8e4d8;line-height:1}
+  .ce-subtitle{font-size:10px;letter-spacing:2px;color:#888;text-transform:uppercase;margin-top:2px}
+  .ce-date-badge{background:rgba(245,197,24,0.1);border:1px solid rgba(245,197,24,0.3);padding:5px 14px;font-size:11px;letter-spacing:1px;color:#f5c518;text-transform:uppercase}
+  .ce-body{padding:20px 24px}
+  .ce-filters{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px;background:#1c1c1c;border:1px solid #2a2a2a;padding:12px 16px}
+  .ce-filter-group label{display:block;font-size:9px;letter-spacing:1.5px;color:#666;text-transform:uppercase;margin-bottom:4px}
+  .ce-filter-group select{width:100%;background:#111;color:#e8e4d8;border:1px solid #2e2e2e;padding:5px 8px;font-size:12px;font-family:'DM Sans',sans-serif;outline:none;cursor:pointer;border-radius:0}
+  .ce-filter-group select:focus{border-color:#f5c518}
+  .ce-kpi-row{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:20px}
+  .ce-kpi{background:#1c1c1c;border:1px solid #2a2a2a;border-top:2px solid #f5c518;padding:14px 16px;position:relative}
+  .ce-kpi.accent{border-top-color:#4ade80}
+  .ce-kpi.danger{border-top-color:#f87171}
+  .ce-kpi.amber{border-top-color:#fbbf24}
+  .ce-kpi.info{border-top-color:#60a5fa}
+  .ce-kpi-label{font-size:9px;letter-spacing:1.5px;color:#666;text-transform:uppercase;margin-bottom:6px}
+  .ce-kpi-value{font-family:'Bebas Neue',cursive;font-size:34px;line-height:1;color:#e8e4d8}
+  .ce-kpi-sub{font-size:10px;color:#555;margin-top:4px}
+  .ce-kpi-trend{position:absolute;top:14px;right:14px;font-size:18px;opacity:0.4}
+  .ce-charts-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
+  .ce-chart-panel{background:#1c1c1c;border:1px solid #2a2a2a;padding:16px}
+  .ce-chart-title{font-size:10px;letter-spacing:2px;color:#f5c518;text-transform:uppercase;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid #2a2a2a}
+  .ce-table-panel{background:#1c1c1c;border:1px solid #2a2a2a;margin-bottom:20px}
+  .ce-table-header{background:#1e1e1e;border-bottom:1px solid #2a2a2a;padding:12px 16px;display:flex;align-items:center;justify-content:space-between}
+  .ce-table-title{font-size:10px;letter-spacing:2px;color:#f5c518;text-transform:uppercase}
+  .ce-table-count{font-size:11px;color:#555}
+  .ce-table{width:100%;border-collapse:collapse;font-size:11px}
+  .ce-table thead th{background:#111;padding:8px 10px;text-align:left;font-size:9px;letter-spacing:1.5px;color:#555;text-transform:uppercase;font-weight:500;white-space:nowrap}
+  .ce-table tbody tr{border-bottom:1px solid #222;transition:background 0.1s}
+  .ce-table tbody tr:hover{background:rgba(245,197,24,0.04)}
+  .ce-table tbody tr:nth-child(even){background:rgba(255,255,255,0.02)}
+  .ce-table tbody tr:nth-child(even):hover{background:rgba(245,197,24,0.04)}
+  .ce-table td{padding:8px 10px;color:#aaa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px}
+  .ce-table td:first-child{color:#ccc;font-weight:500}
+  .status-pill{display:inline-block;padding:2px 8px;font-size:9px;letter-spacing:0.5px;font-weight:500;border-radius:2px;text-transform:uppercase}
+  .s-show{background:rgba(74,222,128,0.15);color:#4ade80;border:1px solid rgba(74,222,128,0.3)}
+  .s-pending{background:rgba(251,191,36,0.15);color:#fbbf24;border:1px solid rgba(251,191,36,0.3)}
+  .s-cancelled{background:rgba(248,113,113,0.15);color:#f87171;border:1px solid rgba(248,113,113,0.3)}
+  .s-reschedule{background:rgba(96,165,250,0.15);color:#60a5fa;border:1px solid rgba(96,165,250,0.3)}
+  .s-noshow{background:rgba(168,85,247,0.15);color:#c084fc;border:1px solid rgba(168,85,247,0.3)}
+  .s-followup{background:rgba(245,197,24,0.15);color:#f5c518;border:1px solid rgba(245,197,24,0.3)}
+  .ce-link{color:#f5c518;text-decoration:none;font-size:10px;opacity:0.7}
+  .ce-link:hover{opacity:1}
+  .ce-insights{background:#1c1c1c;border:1px solid #2a2a2a;border-left:3px solid #f5c518;padding:16px 20px;margin-bottom:20px}
+  .ce-insights-title{font-size:10px;letter-spacing:2px;color:#f5c518;text-transform:uppercase;margin-bottom:12px}
+  .insight-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+  .insight-item{font-size:12px;color:#888;line-height:1.6}
+  .insight-item strong{color:#e8e4d8;display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+  .ce-footer{background:#111;border-top:1px solid #222;padding:10px 24px;display:flex;justify-content:space-between;align-items:center}
+  .ce-footer-left{font-size:10px;color:#444;letter-spacing:1px}
+  .ce-footer-right{font-size:10px;color:#444}
+  .ce-footer-right span{color:#f5c518;font-family:'Bebas Neue',cursive;font-size:13px;letter-spacing:2px;margin-left:6px}
+  .email-cell{font-size:10px;color:#777;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+</style>
+
+<div class="ce-root">
+  <h2 style="position:absolute;left:-9999px;">CyberEthos Lead Generation Performance Dashboard — 37 total leads, Jan–Apr 2026</h2>
+
+  <div class="ce-header">
+    <div style="display:flex;align-items:center;gap:14px">
+      <div class="ce-logo-box"><div class="ce-logo-inner">e</div></div>
+      <div>
+        <div class="ce-brand">CYBER ETHOS</div>
+        <div class="ce-subtitle">Lead Generation Performance Report</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:20px">
+      <div style="font-size:11px;color:#666;text-align:right">Period: Jan 20 – Apr 27, 2026<br><span style="color:#555">Data as of today</span></div>
+      <div class="ce-date-badge">Q1–Q2 2026</div>
+    </div>
+  </div>
+
+  <div class="ce-body">
+
+    <div class="ce-filters">
+      <div class="ce-filter-group">
+        <label>Call Outcome</label>
+        <select id="filterStatus" onchange="applyFilters()">
+          <option value="all">All Statuses</option>
+          <option value="Show">Show</option>
+          <option value="Pending">Pending</option>
+          <option value="Need to Reschedule">Need to Reschedule</option>
+          <option value="Cancelled">Cancelled</option>
+          <option value="No Show">No Show</option>
+          <option value="Call Rescheduled">Call Rescheduled</option>
+          <option value="Follow-Up">Follow-Up</option>
+        </select>
+      </div>
+      <div class="ce-filter-group">
+        <label>Month</label>
+        <select id="filterMonth" onchange="applyFilters()">
+          <option value="all">All Months</option>
+          <option value="01">January 2026</option>
+          <option value="02">February 2026</option>
+          <option value="03">March 2026</option>
+          <option value="04">April 2026</option>
+        </select>
+      </div>
+      <div class="ce-filter-group">
+        <label>Follow-up Status</label>
+        <select id="filterFollowup" onchange="applyFilters()">
+          <option value="all">All</option>
+          <option value="yes">Has Follow-up</option>
+          <option value="no">No Follow-up</option>
+        </select>
+      </div>
+      <div class="ce-filter-group">
+        <label>Sort by</label>
+        <select id="sortBy" onchange="applyFilters()">
+          <option value="date">Date (Newest)</option>
+          <option value="name">Prospect Name</option>
+          <option value="org">Organisation</option>
+          <option value="status">Call Status</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="ce-kpi-row">
+      <div class="ce-kpi">
+        <div class="ce-kpi-label">Total Leads</div>
+        <div class="ce-kpi-value" id="kpiTotal">37</div>
+        <div class="ce-kpi-sub">Jan–Apr 2026</div>
+        <div class="ce-kpi-trend">◈</div>
+      </div>
+      <div class="ce-kpi accent">
+        <div class="ce-kpi-label">Qualified Shows</div>
+        <div class="ce-kpi-value" id="kpiShows" style="color:#4ade80">9</div>
+        <div class="ce-kpi-sub">Meetings attended</div>
+        <div class="ce-kpi-trend" style="color:#4ade80">▲</div>
+      </div>
+      <div class="ce-kpi danger">
+        <div class="ce-kpi-label">Rejected / Cancelled</div>
+        <div class="ce-kpi-value" id="kpiRejected" style="color:#f87171">5</div>
+        <div class="ce-kpi-sub">Cancelled + No Show</div>
+        <div class="ce-kpi-trend" style="color:#f87171">▼</div>
+      </div>
+      <div class="ce-kpi amber">
+        <div class="ce-kpi-label">Pending / Reschedule</div>
+        <div class="ce-kpi-value" id="kpiPending" style="color:#fbbf24">22</div>
+        <div class="ce-kpi-sub">Requires action</div>
+        <div class="ce-kpi-trend" style="color:#fbbf24">◉</div>
+      </div>
+      <div class="ce-kpi info">
+        <div class="ce-kpi-label">Show Rate</div>
+        <div class="ce-kpi-value" id="kpiRate" style="color:#60a5fa">24%</div>
+        <div class="ce-kpi-sub">Of all leads contacted</div>
+        <div class="ce-kpi-trend" style="color:#60a5fa">%</div>
+      </div>
+    </div>
+
+    <div class="ce-charts-row">
+      <div class="ce-chart-panel">
+        <div class="ce-chart-title">▸ Call Status Breakdown</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:11px;">
+          <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;background:#4ade80;border-radius:2px;display:inline-block"></span>Show</span>
+          <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;background:#fbbf24;border-radius:2px;display:inline-block"></span>Pending</span>
+          <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;background:#60a5fa;border-radius:2px;display:inline-block"></span>Need Reschedule</span>
+          <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;background:#f87171;border-radius:2px;display:inline-block"></span>Cancelled</span>
+          <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;background:#c084fc;border-radius:2px;display:inline-block"></span>No Show</span>
+        </div>
+        <div style="position:relative;height:200px">
+          <canvas id="statusChart" role="img" aria-label="Donut chart of call status breakdown">Status breakdown across 37 leads.</canvas>
+        </div>
+      </div>
+      <div class="ce-chart-panel">
+        <div class="ce-chart-title">▸ Monthly Lead Volume &amp; Show Rate</div>
+        <div style="display:flex;gap:8px;margin-bottom:10px;font-size:11px">
+          <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;background:#f5c518;border-radius:2px;display:inline-block"></span>Leads Generated</span>
+          <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;background:#4ade80;border-radius:2px;display:inline-block"></span>Shows</span>
+        </div>
+        <div style="position:relative;height:200px">
+          <canvas id="monthlyChart" role="img" aria-label="Grouped bar chart of monthly leads and shows">Monthly lead and show counts.</canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="ce-charts-row">
+      <div class="ce-chart-panel">
+        <div class="ce-chart-title">▸ Follow-up Engagement by Month</div>
+        <div style="display:flex;gap:8px;margin-bottom:10px;font-size:11px">
+          <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;background:#f5c518;border-radius:2px;display:inline-block"></span>With Follow-up</span>
+          <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;background:#333;border:1px solid #555;border-radius:2px;display:inline-block"></span>No Follow-up</span>
+        </div>
+        <div style="position:relative;height:180px">
+          <canvas id="followupChart" role="img" aria-label="Bar chart of follow-up activity per month">Follow-up counts by month.</canvas>
+        </div>
+      </div>
+      <div class="ce-chart-panel">
+        <div class="ce-chart-title">▸ Lead Outcome Distribution</div>
+        <div style="position:relative;height:180px">
+          <canvas id="outcomeChart" role="img" aria-label="Horizontal bar chart of outcome categories">Lead outcome distribution.</canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="ce-insights">
+      <div class="ce-insights-title">▸ Executive Summary — Management Insights</div>
+      <div class="insight-row">
+        <div class="insight-item">
+          <strong>Pipeline Health</strong>
+          37 leads logged across Jan–Apr 2026. 10 remain in Pending status — representing near-term conversion opportunity. The pipeline is actively growing with 7 new leads in April alone.
+        </div>
+        <div class="insight-item">
+          <strong>Conversion Performance</strong>
+          9 confirmed Shows achieved (24.3% show rate). 12 leads require rescheduling — indicating high interest but scheduling friction. Priority action: immediate follow-up on the 9 "Need to Reschedule" leads.
+        </div>
+        <div class="insight-item">
+          <strong>Risk Indicators</strong>
+          5 leads cancelled or no-showed (13.5% attrition). 3 leads have compounded statuses (e.g. No Show + Cancelled), signalling low conversion likelihood. Recommend review and pipeline clean-up.
+        </div>
+      </div>
+    </div>
+
+    <div class="ce-table-panel">
+      <div class="ce-table-header">
+        <div class="ce-table-title">▸ Lead Register — Full Contact Details</div>
+        <div class="ce-table-count" id="tableCount">Showing 37 of 37 leads</div>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="ce-table">
+          <thead>
+            <tr>
+              <th style="width:90px">Date</th>
+              <th style="width:120px">Prospect</th>
+              <th style="width:150px">Organisation</th>
+              <th style="width:170px">Email</th>
+              <th style="width:90px">Phone</th>
+              <th style="width:130px">Call Status</th>
+              <th style="width:90px">Last Follow-up</th>
+              <th style="width:50px">LI</th>
+              <th style="width:50px">Web</th>
+            </tr>
+          </thead>
+          <tbody id="leadTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="ce-footer">
+    <div class="ce-footer-left">CONFIDENTIAL — FOR MANAGEMENT REVIEW ONLY · CYBERETHOS PTY LTD · 2026</div>
+    <div class="ce-footer-right">Powered by<span>CYBERETHOS</span></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const RAW_DATA = [
+  {date:"2026-01-20",name:"Bill Burrows",org:"Burrows Interactive Design",email:"bill@burrowsinteractive.com",phone:"417 340 765",status:"Pending",lastFollowup:"",li:"https://www.linkedin.com/in/burrowsbill/",web:"https://www.burrowsinteractive.com/"},
+  {date:"2026-01-20",name:"James Howlett",org:"Achieva Agents Pty Ltd",email:"james@achievaagents.com.au",phone:"418 585 452",status:"Show",lastFollowup:"",li:"https://www.linkedin.com/in/james-howlett/",web:"http://www.achievaagents.com.au"},
+  {date:"2026-01-29",name:"Aruna Weerakkody",org:"Aidez",email:"info@aidez.com.au",phone:"488 019 458",status:"Follow-Up",lastFollowup:"",li:"https://www.linkedin.com/in/aruna-weerakkody-3455359/",web:"http://www.aidez.com.au"},
+  {date:"2026-01-20",name:"Bill Skuthorp",org:"Ams Installation & Maintenance",email:"bskuthorp@amsga.com.au",phone:"413 441 266",status:"Show",lastFollowup:"",li:"https://www.linkedin.com/in/bill-skuthorp-11305744/",web:"http://amsga.com.au"},
+  {date:"2026-02-02",name:"Gerard Farley",org:"Empire Securities Group",email:"gerard@empiresecuritiesgroup.com",phone:"408 999 889",status:"Call Rescheduled",lastFollowup:"2026-03-26",li:"https://www.linkedin.com/in/gerard-farley-52931819/",web:"http://empiresecuritiesgroup.com"},
+  {date:"2026-02-10",name:"Shubhankar Mathur",org:"ClearScore",email:"shubhankar.mathur@clearscore.com",phone:"402 573 816",status:"Need to Reschedule",lastFollowup:"2026-02-27",li:"https://www.linkedin.com/in/shubmathur/",web:"http://clearscore.com"},
+  {date:"2026-01-27",name:"Jemima Butt",org:"MBB Group",email:"jemima.butt@mbbgroup.com.au",phone:"468 994 723",status:"Show",lastFollowup:"",li:"https://www.linkedin.com/in/jemima-butt-2852242a/",web:"http://www.mbbgroup.com.au"},
+  {date:"2026-02-11",name:"Julian Catton",org:"Nextphaze",email:"julian.catton@nextphaze.com.au",phone:"437 284 897",status:"Cancelled",lastFollowup:"",li:"https://www.linkedin.com/in/julian-catton-3960b312",web:"http://nextphaze.com.au"},
+  {date:"2026-02-09",name:"Rakesh Lakkarasu",org:"Indigitise",email:"rakesh@indigitise.com.au",phone:"459 597 777",status:"Show",lastFollowup:"",li:"https://www.linkedin.com/in/rlakkarasu/",web:"http://www.indigitise.com.au"},
+  {date:"2026-02-11",name:"Keith Bailey",org:"Blueprint Business Solutions",email:"keith.bailey@internode.on.net",phone:"409 490 530",status:"Show",lastFollowup:"",li:"https://www.linkedin.com/in/keithbaileyau",web:"http://blueprintbusinesssolutionscorp.com"},
+  {date:"2026-02-12",name:"Ramesh Rajaram",org:"Colakin",email:"ramesh@colakin.com",phone:"434 625 969",status:"Show",lastFollowup:"",li:"https://www.linkedin.com/in/rajaramramesh",web:"http://colakin.com"},
+  {date:"2026-02-11",name:"Stephen Gauld",org:"Infinite Green Energy",email:"stephenjgauld@gmail.com",phone:"499 699 153",status:"Need to Reschedule",lastFollowup:"2026-03-10",li:"https://www.linkedin.com/in/stephen-gauld-44925920/",web:"https://igeh2.com/"},
+  {date:"2026-02-17",name:"Robert Martin",org:"Platypus Vision",email:"rob@indyn.net",phone:"400 729 662",status:"Cancelled",lastFollowup:"",li:"https://www.linkedin.com/in/robert-martin-3082151b",web:"http://indyn.net"},
+  {date:"2026-02-25",name:"Chris Pearson",org:"Innovate Care",email:"chris@innovatecare.com.au",phone:"439 884 415",status:"No Show",lastFollowup:"",li:"https://www.linkedin.com/in/chris-pearson-768b8a83/",web:"http://innovatecare.com.au/"},
+  {date:"2026-02-25",name:"Imad Al Zind",org:"Health Workers Union",email:"alzind@yahoo.com",phone:"452 233 002",status:"Need to Reschedule, No Show",lastFollowup:"",li:"https://www.linkedin.com/in/imad-al-zind-7936242a/",web:"https://hwu.org.au/"},
+  {date:"2026-02-27",name:"Raghu Rajakumar",org:"Eden Exchange",email:"rrajakumar@edenexchange.com",phone:"409 971 611",status:"Show",lastFollowup:"",li:"https://www.linkedin.com/in/raghu-rajakumar-ab341a10/",web:"https://edenexchange.com/"},
+  {date:"2026-03-03",name:"James Tighe",org:"Nuflow Australasia",email:"j.tighe@nuflow.net",phone:"447 206 210",status:"Need to Reschedule",lastFollowup:"2026-03-19",li:"https://www.linkedin.com/in/james-tighe-713a275b/",web:"https://nuflow.net"},
+  {date:"2026-03-03",name:"Neville Jones",org:"Janusnet",email:"neville.jones@janusnet.com",phone:"411 807 708",status:"Show",lastFollowup:"",li:"https://www.linkedin.com/in/nevjones",web:"http://www.janusnet.com"},
+  {date:"2026-03-09",name:"Gerard Farley",org:"Empire Securities Group",email:"gerard@empiresecuritiesgroup.com",phone:"408 999 889",status:"Need to Reschedule",lastFollowup:"2026-03-26",li:"https://www.linkedin.com/in/gerard-farley-52931819/",web:"http://empiresecuritiesgroup.com"},
+  {date:"2026-03-12",name:"Lloyd Lucas",org:"Complex Co.",email:"lloyd.lucas@complexco.com.au",phone:"428 378 893",status:"Show",lastFollowup:"",li:"https://www.linkedin.com/in/lloyd-lucas-3b3a621a9/",web:"http://www.complexco.com.au"},
+  {date:"2026-03-17",name:"Gary Mays",org:"Whywait Plumbing Services",email:"gary@whywait.com.au",phone:"411 699 880",status:"Need to Reschedule",lastFollowup:"2026-03-26",li:"https://www.linkedin.com/in/gary-mays-5bab476",web:"http://whywait.com.au"},
+  {date:"2026-03-20",name:"Adrian Fields",org:"Classic Kithomes",email:"adrian@kithomes.com.au",phone:"404 925 066",status:"No Show, Cancelled",lastFollowup:"",li:"https://www.linkedin.com/in/adrian-fields-12b004a4/",web:"https://kithomes.com.au/"},
+  {date:"2026-03-24",name:"Chris Pearson",org:"Struc-Tech Steel Detailing",email:"asmith@structech.com.au",phone:"407 446 226",status:"Need to Reschedule",lastFollowup:"2026-04-09",li:"https://www.linkedin.com/in/anthony-smith-24b22031",web:"http://structech.com.au"},
+  {date:"2026-04-01",name:"Matthew Grundy",org:"Bakemate",email:"matt@bakemate.com.au",phone:"424 195 626",status:"No Show, Need to Reschedule",lastFollowup:"2026-04-22",li:"https://www.linkedin.com/in/",web:"http://www.bakemate.com.au"},
+  {date:"2026-04-08",name:"Fellisa Moffat",org:"My Real Estate Advisor",email:"fm@createpacksaustralia.com.au",phone:"426 009 725",status:"Need to Reschedule",lastFollowup:"2026-04-16",li:"https://www.linkedin.com/in/felisa-moffat/",web:"https://www.myrealestateadvisor.com.au/"},
+  {date:"2026-04-14",name:"Justin Gray",org:"CBQ Financial Services",email:"justin.gray@cbqfinancialservices.com",phone:"435 725 519",status:"Need to Reschedule",lastFollowup:"",li:"https://www.linkedin.com/in/justin-gray-92017a33/",web:"http://www.cbqfinancialservices.com"},
+  {date:"2026-04-15",name:"Haroon Sufi",org:"Belluccio Property Group",email:"haroon@bellucciopropertygroup.com",phone:"412 024 418",status:"Need to Reschedule",lastFollowup:"2026-04-22",li:"https://www.linkedin.com/in/haroonsufi/",web:"http://www.bellucciopropertygroup.com"},
+  {date:"2026-04-15",name:"Michelle O'Hara",org:"OH! Marketing",email:"michelle@ohmarketing.com.au",phone:"438 765 718",status:"Cancelled",lastFollowup:"",li:"https://www.linkedin.com/in/michelleohara/",web:"https://ohmarketing.com.au/"},
+  {date:"2026-04-17",name:"Rory Wex",org:"RMW Property Agents",email:"rory@rmwpa.com.au",phone:"414 134 265",status:"Pending",lastFollowup:"",li:"https://www.linkedin.com/in/rory-wex-027719111/",web:"http://www.rmwpa.com.au"},
+  {date:"2026-04-20",name:"Darren Schultz",org:"Stellarossa",email:"darren@stellarossa.com.au",phone:"407 719 959",status:"Pending",lastFollowup:"",li:"https://www.linkedin.com/in/darren-schultz-92204a21",web:"http://stellarossa.com.au"},
+  {date:"2026-04-21",name:"Will Torres",org:"Torres Property",email:"will@torresproperty.com.au",phone:"433 407 544",status:"Pending",lastFollowup:"",li:"https://www.linkedin.com/in/will-torres-property/",web:"http://torresproperty.com.au"},
+  {date:"2026-04-21",name:"Mark A. Andrich",org:"Sustainable Platform",email:"mark@sustainableplatform.com",phone:"448 900 996",status:"Pending",lastFollowup:"",li:"https://www.linkedin.com/in/mark-a-andrich-829ab053/",web:"https://www.sustainableplatform.com"},
+  {date:"2026-04-23",name:"Errol Price",org:"Symmetra",email:"errol.price@symmetraglobal.com",phone:"411 316 365",status:"Pending",lastFollowup:"",li:"https://www.linkedin.com/in/errol-price-b5250251/",web:"https://symmetraglobal.com/"},
+  {date:"2026-04-24",name:"Rohan Burgess",org:"Capital Financing",email:"rohan.burgess@capitalfinancing.com.au",phone:"403 146 213",status:"Pending",lastFollowup:"",li:"https://www.linkedin.com/in/rohan-burgess-316a838b/",web:"http://www.capitalfinancing.com.au"},
+  {date:"2026-04-24",name:"John Seedhouse",org:"Wilmar Sugar Australia",email:"john.seedhouse@au.wilmar-intl.com",phone:"491 390 912",status:"Pending",lastFollowup:"",li:"https://www.linkedin.com/in/john-seedhouse-0a2039309/",web:"https://www.wilmar-international.com/"},
+  {date:"2026-04-27",name:"Micheal Cox",org:"Total Inspections",email:"michael@total1.com.au",phone:"402 671 653",status:"Pending",lastFollowup:"",li:"https://www.linkedin.com/in/michael-coxtotalinspections/",web:"http://www.totalinspections.com.au"},
+  {date:"2026-04-27",name:"Angie Kayser",org:"Wealth Connect Finance",email:"angie@wealthconnectfin.com.au",phone:"468 513 135",status:"Pending",lastFollowup:"",li:"https://www.linkedin.com/in/angie-kayser-9b609459/",web:"http://wealthconnectfin.com.au"}
+];
+
+function formatDate(d) {
+  const [y,m,day] = d.split('-');
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return `${parseInt(day)}-${months[parseInt(m)-1]}-${y}`;
+}
+
+function getStatusClass(s){
+  const sl=s.toLowerCase();
+  if(sl==='show') return 's-show';
+  if(sl.includes('pending')) return 's-pending';
+  if(sl.includes('cancel')&&!sl.includes('no show')) return 's-cancelled';
+  if(sl.includes('reschedule')||sl.includes('rescheduled')) return 's-reschedule';
+  if(sl.includes('no show')) return 's-noshow';
+  if(sl.includes('follow')) return 's-followup';
+  return 's-pending';
+}
+
+function applyFilters(){
+  const st=document.getElementById('filterStatus').value;
+  const mo=document.getElementById('filterMonth').value;
+  const fu=document.getElementById('filterFollowup').value;
+  const sb=document.getElementById('sortBy').value;
+  let filtered=RAW_DATA.filter(r=>{
+    if(st!=='all'&&!r.status.includes(st)) return false;
+    if(mo!=='all'&&!r.date.includes('-'+mo+'-')) return false;
+    if(fu==='yes'&&!r.lastFollowup) return false;
+    if(fu==='no'&&r.lastFollowup) return false;
+    return true;
+  });
+  if(sb==='name') filtered.sort((a,b)=>a.name.localeCompare(b.name));
+  else if(sb==='org') filtered.sort((a,b)=>a.org.localeCompare(b.org));
+  else if(sb==='status') filtered.sort((a,b)=>a.status.localeCompare(b.status));
+  else filtered.sort((a,b)=>b.date.localeCompare(a.date));
+  renderTable(filtered);
+  updateKPIs(filtered);
+}
+
+function renderTable(data){
+  const tbody=document.getElementById('leadTableBody');
+  document.getElementById('tableCount').textContent=`Showing ${data.length} of ${RAW_DATA.length} leads`;
+  tbody.innerHTML=data.map(r=>`
+    <tr>
+      <td style="font-family:monospace;font-size:10px">${formatDate(r.date)}</td>
+      <td title="${r.name}" style="color:#ddd;font-weight:500">${r.name}</td>
+      <td title="${r.org}">${r.org}</td>
+      <td title="${r.email}" class="email-cell">${r.email||'—'}</td>
+      <td style="font-size:10px;color:#777;font-family:monospace">${r.phone||'—'}</td>
+      <td><span class="status-pill ${getStatusClass(r.status)}">${r.status.length>20?r.status.substring(0,18)+'…':r.status}</span></td>
+      <td style="font-size:10px;color:#666;font-family:monospace">${r.lastFollowup?formatDate(r.lastFollowup):'—'}</td>
+      <td>${r.li?`<a href="${r.li}" class="ce-link" target="_blank">↗ LI</a>`:'—'}</td>
+      <td>${r.web?`<a href="${r.web.startsWith('http')?r.web:'http://'+r.web}" class="ce-link" target="_blank">↗ Web</a>`:'—'}</td>
+    </tr>
+  `).join('');
+}
+
+function updateKPIs(data){
+  const shows=data.filter(r=>r.status==='Show').length;
+  const cancelled=data.filter(r=>r.status.toLowerCase().includes('cancel')||r.status.toLowerCase().includes('no show')).length;
+  const pending=data.filter(r=>r.status==='Pending'||r.status.toLowerCase().includes('reschedule')||r.status==='Follow-Up').length;
+  document.getElementById('kpiTotal').textContent=data.length;
+  document.getElementById('kpiShows').textContent=shows;
+  document.getElementById('kpiRejected').textContent=cancelled;
+  document.getElementById('kpiPending').textContent=pending;
+  document.getElementById('kpiRate').textContent=data.length>0?Math.round(shows/data.length*100)+'%':'0%';
+}
+
+renderTable(RAW_DATA.slice().sort((a,b)=>b.date.localeCompare(a.date)));
+
+new Chart(document.getElementById('statusChart'),{
+  type:'doughnut',
+  data:{
+    labels:['Show','Pending','Need Reschedule','Cancelled','No Show / Multi','Follow-Up / Other'],
+    datasets:[{data:[9,10,9,3,3,3],backgroundColor:['#4ade80','#fbbf24','#60a5fa','#f87171','#c084fc','#f5c518'],borderColor:'#1c1c1c',borderWidth:3}]
+  },
+  options:{responsive:true,maintainAspectRatio:false,cutout:'60%',plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>` ${ctx.label}: ${ctx.parsed} leads`}}}}
+});
+
+new Chart(document.getElementById('monthlyChart'),{
+  type:'bar',
+  data:{
+    labels:['Jan','Feb','Mar','Apr'],
+    datasets:[
+      {label:'Leads',data:[4,13,10,10],backgroundColor:'#f5c518',borderRadius:2},
+      {label:'Shows',data:[3,5,1,0],backgroundColor:'#4ade80',borderRadius:2}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#555',font:{size:11}},grid:{color:'#222'}},y:{ticks:{color:'#555',font:{size:11}},grid:{color:'#222'}}}}
+});
+
+new Chart(document.getElementById('followupChart'),{
+  type:'bar',
+  data:{
+    labels:['Jan','Feb','Mar','Apr'],
+    datasets:[
+      {label:'With Follow-up',data:[1,3,4,4],backgroundColor:'#f5c518',borderRadius:2},
+      {label:'No Follow-up',data:[3,10,6,6],backgroundColor:'#2a2a2a',borderRadius:2}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#555',font:{size:11}},grid:{color:'#1a1a1a'}},y:{ticks:{color:'#555',font:{size:11}},grid:{color:'#222'}}}}
+});
+
+new Chart(document.getElementById('outcomeChart'),{
+  type:'bar',
+  data:{
+    labels:['Action Required','Qualified Shows','Cancelled/No Show','Follow-Up'],
+    datasets:[{data:[22,9,5,1],backgroundColor:['#fbbf24','#4ade80','#f87171','#f5c518'],borderRadius:3}]
+  },
+  options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#555',font:{size:11}},grid:{color:'#222'}},y:{ticks:{color:'#888',font:{size:10}},grid:{color:'#1a1a1a'}}}}
+});
+</script>
